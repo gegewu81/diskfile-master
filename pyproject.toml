@@ -1,0 +1,41 @@
+[project]
+name = "diskfile-master"
+version = "0.1.0"
+description = "老硬盘重生计划 - 多盘文件整理与磁盘再利用工具"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "chaoswu"},
+]
+
+dependencies = [
+    "click>=8.0",
+    "xxhash>=3.0",
+    "rich>=13.0",
+    "pySMART>=1.0; sys_platform == 'linux'",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+]
+image = [
+    "imagehash>=4.0",
+    "Pillow>=10.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+diskfile = "src.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
